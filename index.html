@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Savoria — Fine Dining Restaurant</title>
+  <meta name="description" content="Savoria is a luxury fine dining restaurant offering an elevated culinary experience rooted in seasonal ingredients and timeless craftsmanship." />
+
+  <!-- Open Graph placeholders -->
+  <meta property="og:title" content="Savoria — Fine Dining Restaurant" />
+  <meta property="og:description" content="An elevated culinary experience rooted in seasonal ingredients and timeless craftsmanship." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/images/og-cover.jpg" />
+
+  <!-- Google Fonts: Playfair Display (headings) + Poppins (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Scroll progress indicator: fills as the user scrolls down the page -->
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="navbar" id="navbar">
+    <nav class="nav" aria-label="Primary">
+
+      <a href="#home" class="logo" aria-label="Savoria — back to top">
+        <span class="logo__text">Savoria</span>
+        <span class="logo__rule" aria-hidden="true"></span>
+      </a>
+
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#home" class="nav__link" data-nav-link>Home</a></li>
+        <li><a href="#about" class="nav__link" data-nav-link>About</a></li>
+        <li><a href="#menu" class="nav__link" data-nav-link>Menu</a></li>
+        <li><a href="#gallery" class="nav__link" data-nav-link>Gallery</a></li>
+        <li><a href="#testimonials" class="nav__link" data-nav-link>Testimonials</a></li>
+        <li><a href="#reservation" class="nav__link nav__link--cta" data-nav-link>Reserve a Table</a></li>
+        <li><a href="#contact" class="nav__link" data-nav-link>Contact</a></li>
+      </ul>
+
+      <button
+        class="hamburger"
+        id="hamburger"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <span class="hamburger__bar"></span>
+        <span class="hamburger__bar"></span>
+      </button>
+
+    </nav>
+  </header>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main id="home">
+    <!-- Hero, Menu, Why Choose Us, Gallery, Testimonials,
+         Reservation, and Contact sections are built one at a time,
+         section by section, in the turns that follow. -->
+
+    <!-- ============ ABOUT / CHEF ============ -->
+    <section id="about" class="about">
+      <div class="about__container">
+
+        <!-- Media column: chef video replaces the original static image -->
+        <div class="about__media" data-reveal>
+          <div class="about__video-wrap">
+            <video
+              class="about__video"
+              autoplay
+              muted
+              loop
+              playsinline
+              poster="assets/images/chef-poster.jpg"
+              aria-label="Chef Marco Rinaldi preparing a signature dish in the Savoria kitchen"
+            >
+              <source src="assets/videos/chef.mp4" type="video/mp4" />
+              <!-- Fallback for browsers that can't play the video -->
+              Your browser does not support embedded videos. You can
+              <a href="assets/videos/chef.mp4">download the video of our chef at work here</a>.
+            </video>
+
+            <!-- Accessible pause/play control for the autoplaying video -->
+            <button
+              class="about__video-toggle"
+              id="chefVideoToggle"
+              type="button"
+              aria-pressed="true"
+              aria-label="Pause chef video"
+            >
+              <span class="about__video-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Content column: restaurant story -->
+        <div class="about__content" data-reveal>
+          <span class="eyebrow">Our Story</span>
+          <h2 class="about__heading">Three Generations of Quiet Craft</h2>
+          <p class="about__text">
+            Savoria began in 1962 as a single dining room above a flower market,
+            where our founder cooked lunch for whoever happened to be hungry.
+            Today, under Chef Marco Rinaldi, the same instinct guides every plate:
+            let the ingredient speak, and get out of its way.
+          </p>
+          <p class="about__text">
+            Each tasting menu is rebuilt weekly around what the season actually
+            offers, not what the calendar says it should. It's a slower way to
+            cook. We've never found a reason to change it.
+          </p>
+          <p class="about__signature">— Chef Marco Rinaldi, Executive Chef</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ FEATURED MENU ============ -->
+    <section id="menu" class="menu">
+      <div class="menu__container">
+
+        <div class="menu__header" data-reveal>
+          <span class="eyebrow">Featured Menu</span>
+          <h2 class="menu__heading">Seasonal, Considered, Simple</h2>
+          <p class="menu__intro">
+            A short menu rebuilt weekly around what's genuinely good right now.
+            Every dish below reflects what came off the farm truck this week.
+          </p>
+        </div>
+
+        <!-- Category filter: pure client-side filtering, no page reload -->
+        <div class="menu__tabs" data-reveal>
+          <button type="button" class="menu__tab is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="menu__tab" data-filter="starters" aria-pressed="false">Starters</button>
+          <button type="button" class="menu__tab" data-filter="mains" aria-pressed="false">Mains</button>
+          <button type="button" class="menu__tab" data-filter="desserts" aria-pressed="false">Desserts</button>
+        </div>
+
+        <div class="menu__grid" id="menuGrid">
+
+          <article class="menu__card" data-category="starters" data-reveal>
+            <div class="menu__card-image-wrap">
+              <img class="menu__card-image" src="assets/images/menu/beet-carpaccio.jpg" alt="Thin-sliced heirloom beet carpaccio with whipped goat cheese and hazelnuts" loading="lazy" width="480" height="360" />
+            </div>
+            <div class="menu__card-body">
+              <span class="menu__card-category">Starter</span>
+              <div class="menu__card-top">
+                <h3 class="menu__card-name">Heirloom Beet Carpaccio</h3>
+                <span class="menu__card-price">$18</span>
+              </div>
+              <p class="menu__card-desc">Whipped goat cheese, toasted hazelnuts, aged sherry vinegar.</p>
+            </div>
+          </article>
+
+          <article class="menu__card" data-category="starters" data-reveal>
+            <div class="menu__card-image-wrap">
+              <img class="menu__card-image" src="assets/images/menu/seared-scallop.jpg" alt="Pan-seared scallop finished in brown butter with citrus segments" loading="lazy" width="480" height="360" />
+            </div>
+            <div class="menu__card-body">
+              <span class="menu__card-category">Starter</span>
+              <div class="menu__card-top">
+                <h3 class="menu__card-name">Seared Scallop, Brown Butter</h3>
+                <span class="menu__card-price">$22</span>
+              </div>
+              <p class="menu__card-desc">Blood orange, brown butter, fried sage, sea salt.</p>
+            </div>
+          </article>
+
+          <article class="menu__card" data-category="mains" data-reveal>
+            <div class="menu__card-image-wrap">
+              <img class="menu__card-image" src="assets/images/menu/duck-breast.jpg" alt="Sliced dry-aged duck breast with charred stone fruit" loading="lazy" width="480" height="360" />
+            </div>
+            <div class="menu__card-body">
+              <span class="menu__card-category">Main</span>
+              <div class="menu__card-top">
+                <h3 class="menu__card-name">Dry-Aged Duck Breast</h3>
+                <span class="menu__card-price">$42</span>
+              </div>
+              <p class="menu__card-desc">Charred stone fruit, jus gras, roasted fingerling potatoes.</p>
+            </div>
+          </article>
+
+          <article class="menu__card" data-category="mains" data-reveal>
+            <div class="menu__card-image-wrap">
+              <img class="menu__card-image" src="assets/images/menu/mushroom-risotto.jpg" alt="Wild mushroom risotto finished with aged parmesan" loading="lazy" width="480" height="360" />
+            </div>
+            <div class="menu__card-body">
+              <span class="menu__card-category">Main</span>
+              <div class="menu__card-top">
+                <h3 class="menu__card-name">Wild Mushroom Risotto</h3>
+                <span class="menu__card-price">$34</span>
+              </div>
+              <p class="menu__card-desc">Carnaroli rice, foraged mushrooms, 24-month parmesan.</p>
+            </div>
+          </article>
+
+          <article class="menu__card" data-category="desserts" data-reveal>
+            <div class="menu__card-image-wrap">
+              <img class="menu__card-image" src="assets/images/menu/chocolate-fondant.jpg" alt="Dark chocolate fondant with a molten center and vanilla bean ice cream" loading="lazy" width="480" height="360" />
+            </div>
+            <div class="menu__card-body">
+              <span class="menu__card-category">Dessert</span>
+              <div class="menu__card-top">
+                <h3 class="menu__card-name">Dark Chocolate Fondant</h3>
+                <span class="menu__card-price">$16</span>
+              </div>
+              <p class="menu__card-desc">Molten center, vanilla bean ice cream, cacao nib crumble.</p>
+            </div>
+          </article>
+
+          <article class="menu__card" data-category="desserts" data-reveal>
+            <div class="menu__card-image-wrap">
+              <img class="menu__card-image" src="assets/images/menu/citrus-cake.jpg" alt="Citrus and olive oil cake with candied orange peel" loading="lazy" width="480" height="360" />
+            </div>
+            <div class="menu__card-body">
+              <span class="menu__card-category">Dessert</span>
+              <div class="menu__card-top">
+                <h3 class="menu__card-name">Citrus & Olive Oil Cake</h3>
+                <span class="menu__card-price">$14</span>
+              </div>
+              <p class="menu__card-desc">Candied orange peel, mascarpone, extra virgin olive oil.</p>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Live region announces the filter result to screen reader users,
+             since the visual grid change alone isn't otherwise communicated -->
+        <p class="visually-hidden" id="menuFilterStatus" role="status" aria-live="polite"></p>
+
+      </div>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section id="gallery" class="gallery">
+      <div class="gallery__container">
+
+        <div class="gallery__header" data-reveal>
+          <span class="eyebrow">Gallery</span>
+          <h2 class="gallery__heading">A Room Worth Sitting In</h2>
+        </div>
+
+        <div class="gallery__grid" id="galleryGrid">
+          <button type="button" class="gallery__item gallery__item--tall" data-reveal data-full="assets/images/gallery/dining-room.jpg">
+            <img class="gallery__image" src="assets/images/gallery/dining-room.jpg" alt="Main dining room at dusk with warm pendant lighting" loading="lazy" width="600" height="800" />
+            <span class="gallery__overlay" aria-hidden="true">
+              <span class="gallery__overlay-icon">＋</span>
+            </span>
+          </button>
+
+          <button type="button" class="gallery__item" data-reveal data-full="assets/images/gallery/plated-dish.jpg">
+            <img class="gallery__image" src="assets/images/gallery/plated-dish.jpg" alt="Close-up of a plated tasting menu course" loading="lazy" width="600" height="600" />
+            <span class="gallery__overlay" aria-hidden="true">
+              <span class="gallery__overlay-icon">＋</span>
+            </span>
+          </button>
+
+          <button type="button" class="gallery__item" data-reveal data-full="assets/images/gallery/bar-area.jpg">
+            <img class="gallery__image" src="assets/images/gallery/bar-area.jpg" alt="Marble bar area with backlit bottle display" loading="lazy" width="600" height="600" />
+            <span class="gallery__overlay" aria-hidden="true">
+              <span class="gallery__overlay-icon">＋</span>
+            </span>
+          </button>
+
+          <button type="button" class="gallery__item gallery__item--tall" data-reveal data-full="assets/images/gallery/chef-plating.jpg">
+            <img class="gallery__image" src="assets/images/gallery/chef-plating.jpg" alt="Chef plating a dish in the open kitchen" loading="lazy" width="600" height="800" />
+            <span class="gallery__overlay" aria-hidden="true">
+              <span class="gallery__overlay-icon">＋</span>
+            </span>
+          </button>
+
+          <button type="button" class="gallery__item" data-reveal data-full="assets/images/gallery/wine-cellar.jpg">
+            <img class="gallery__image" src="assets/images/gallery/wine-cellar.jpg" alt="Wine cellar with floor-to-ceiling bottle racks" loading="lazy" width="600" height="600" />
+            <span class="gallery__overlay" aria-hidden="true">
+              <span class="gallery__overlay-icon">＋</span>
+            </span>
+          </button>
+
+          <button type="button" class="gallery__item" data-reveal data-full="assets/images/gallery/private-table.jpg">
+            <img class="gallery__image" src="assets/images/gallery/private-table.jpg" alt="Private dining table set for an evening reservation" loading="lazy" width="600" height="600" />
+            <span class="gallery__overlay" aria-hidden="true">
+              <span class="gallery__overlay-icon">＋</span>
+            </span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Lightbox: hidden by default, populated and shown by script.js -->
+      <div class="lightbox" id="lightbox" hidden>
+        <div class="lightbox__backdrop" data-lightbox-close></div>
+        <figure class="lightbox__content">
+          <img class="lightbox__image" id="lightboxImage" src="" alt="" />
+          <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Close image preview">✕</button>
+          <button type="button" class="lightbox__prev" id="lightboxPrev" aria-label="Previous image">‹</button>
+          <button type="button" class="lightbox__next" id="lightboxNext" aria-label="Next image">›</button>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section id="testimonials" class="testimonials">
+      <div class="testimonials__container">
+
+        <div class="testimonials__header" data-reveal>
+          <span class="eyebrow">Testimonials</span>
+          <h2 class="testimonials__heading">What Guests Remember</h2>
+        </div>
+
+        <div class="testimonials__viewport">
+          <ul class="testimonials__track" id="testimonialsTrack">
+
+            <li class="testimonial" data-reveal>
+              <div class="testimonial__rating" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="testimonial__quote">
+                The duck was the best thing I've eaten this year, and the room
+                itself is half the reason we keep coming back for anniversaries.
+              </p>
+              <div class="testimonial__author">
+                <img class="testimonial__avatar" src="assets/images/testimonials/avatar-1.jpg" alt="" loading="lazy" width="56" height="56" />
+                <div>
+                  <p class="testimonial__name">Priya Nair</p>
+                  <p class="testimonial__role">Regular guest, 4 years</p>
+                </div>
+              </div>
+            </li>
+
+            <li class="testimonial" data-reveal>
+              <div class="testimonial__rating" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="testimonial__quote">
+                Service that notices without hovering. They remembered my
+                partner's allergy from a booking eight months earlier.
+              </p>
+              <div class="testimonial__author">
+                <img class="testimonial__avatar" src="assets/images/testimonials/avatar-2.jpg" alt="" loading="lazy" width="56" height="56" />
+                <div>
+                  <p class="testimonial__name">Daniel Osei</p>
+                  <p class="testimonial__role">First-time visitor</p>
+                </div>
+              </div>
+            </li>
+
+            <li class="testimonial" data-reveal>
+              <div class="testimonial__rating" aria-label="4 out of 5 stars">★★★★☆</div>
+              <p class="testimonial__quote">
+                Tasting menu changes often enough that we've never had the
+                same meal twice in three visits. That's rare at this price point.
+              </p>
+              <div class="testimonial__author">
+                <img class="testimonial__avatar" src="assets/images/testimonials/avatar-3.jpg" alt="" loading="lazy" width="56" height="56" />
+                <div>
+                  <p class="testimonial__name">Maren Kessler</p>
+                  <p class="testimonial__role">Food writer</p>
+                </div>
+              </div>
+            </li>
+
+            <li class="testimonial" data-reveal>
+              <div class="testimonial__rating" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="testimonial__quote">
+                Booked a private table for twelve. Every course arrived
+                perfectly timed with zero coordination on our end.
+              </p>
+              <div class="testimonial__author">
+                <img class="testimonial__avatar" src="assets/images/testimonials/avatar-4.jpg" alt="" loading="lazy" width="56" height="56" />
+                <div>
+                  <p class="testimonial__name">Oscar Villanueva</p>
+                  <p class="testimonial__role">Private event host</p>
+                </div>
+              </div>
+            </li>
+
+          </ul>
+        </div>
+
+        <div class="testimonials__nav">
+          <button type="button" class="testimonials__arrow" id="testimonialPrev" aria-label="Previous testimonial">‹</button>
+          <button type="button" class="testimonials__arrow" id="testimonialNext" aria-label="Next testimonial">›</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ RESERVATION ============ -->
+    <section id="reservation" class="reservation">
+      <div class="reservation__container">
+
+        <div class="reservation__intro" data-reveal>
+          <span class="eyebrow">Reservations</span>
+          <h2 class="reservation__heading">Reserve a Table</h2>
+          <p class="reservation__text">
+            Tables are held for fifteen minutes past booking time. For parties
+            larger than eight, please call the restaurant directly.
+          </p>
+        </div>
+
+        <form class="reservation__form" id="reservationForm" data-reveal novalidate>
+
+          <div class="form-group">
+            <label class="form-label" for="resName">Full name</label>
+            <input class="form-input" type="text" id="resName" name="name" autocomplete="name" required />
+            <p class="form-error" id="resNameError" role="alert"></p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="resEmail">Email</label>
+            <input class="form-input" type="email" id="resEmail" name="email" autocomplete="email" required />
+            <p class="form-error" id="resEmailError" role="alert"></p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="resPhone">Phone</label>
+            <input class="form-input" type="tel" id="resPhone" name="phone" autocomplete="tel" required />
+            <p class="form-error" id="resPhoneError" role="alert"></p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="resGuests">Guests</label>
+            <select class="form-input" id="resGuests" name="guests" required>
+              <option value="">Select party size</option>
+              <option value="1">1 guest</option>
+              <option value="2">2 guests</option>
+              <option value="3">3 guests</option>
+              <option value="4">4 guests</option>
+              <option value="5">5 guests</option>
+              <option value="6">6 guests</option>
+              <option value="7">7 guests</option>
+              <option value="8">8 guests</option>
+            </select>
+            <p class="form-error" id="resGuestsError" role="alert"></p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="resDate">Date</label>
+            <input class="form-input" type="date" id="resDate" name="date" required />
+            <p class="form-error" id="resDateError" role="alert"></p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="resTime">Time</label>
+            <input class="form-input" type="time" id="resTime" name="time" required />
+            <p class="form-error" id="resTimeError" role="alert"></p>
+          </div>
+
+          <div class="form-group form-group--full">
+            <label class="form-label" for="resNotes">Special requests <span class="form-optional">(optional)</span></label>
+            <textarea class="form-input form-input--textarea" id="resNotes" name="notes" rows="3"></textarea>
+          </div>
+
+          <div class="form-group form-group--full">
+            <button type="submit" class="btn btn--primary reservation__submit">Confirm Reservation</button>
+            <p class="reservation__success" id="reservationSuccess" role="status" aria-live="polite"></p>
+          </div>
+
+        </form>
+
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="contact">
+      <div class="contact__container">
+
+        <div class="contact__info" data-reveal>
+          <span class="eyebrow">Contact</span>
+          <h2 class="contact__heading">Find Us</h2>
+
+          <dl class="contact__list">
+            <div class="contact__item">
+              <dt class="contact__label">Address</dt>
+              <dd class="contact__value">24 Magnolia Lane, Portland, OR 97201</dd>
+            </div>
+            <div class="contact__item">
+              <dt class="contact__label">Phone</dt>
+              <dd class="contact__value"><a href="tel:+15035550142">(503) 555-0142</a></dd>
+            </div>
+            <div class="contact__item">
+              <dt class="contact__label">Email</dt>
+              <dd class="contact__value"><a href="mailto:reservations@savoria.example">reservations@savoria.example</a></dd>
+            </div>
+            <div class="contact__item">
+              <dt class="contact__label">Hours</dt>
+              <dd class="contact__value">
+                Tuesday – Sunday, 5:00 PM – 11:00 PM<br />
+                Closed Mondays
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="contact__map" data-reveal>
+          <!-- Google Maps placeholder: replace src with a real embed URL,
+               e.g. https://www.google.com/maps/embed?pb=... -->
+          <div class="contact__map-placeholder" role="img" aria-label="Map showing Savoria's location at 24 Magnolia Lane, Portland, Oregon">
+            <span class="contact__map-pin" aria-hidden="true">📍</span>
+            <p>Map embed goes here</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__container">
+
+      <div class="footer__brand">
+        <p class="footer__logo">Savoria</p>
+        <p class="footer__tagline">Fine dining, without the fuss.</p>
+
+        <form class="footer__newsletter" id="newsletterForm" novalidate>
+          <label class="footer__newsletter-label" for="newsletterEmail">Join the newsletter</label>
+          <div class="footer__newsletter-row">
+            <input class="footer__newsletter-input" type="email" id="newsletterEmail" name="email" placeholder="you@example.com" required />
+            <button type="submit" class="btn btn--outline footer__newsletter-btn">Subscribe</button>
+          </div>
+          <p class="footer__newsletter-status" id="newsletterStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <nav class="footer__links" aria-label="Footer">
+        <h3 class="footer__heading">Quick Links</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reservation">Reservations</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__social">
+        <h3 class="footer__heading">Follow</h3>
+        <ul class="footer__social-list">
+          <li>
+            <a href="https://instagram.com" aria-label="Savoria on Instagram" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 2.1.26 2.8.55.7.3 1.2.7 1.8 1.3.6.6 1 1.1 1.3 1.8.3.7.5 1.6.5 2.8.07 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.26 2.1-.55 2.8-.3.7-.7 1.2-1.3 1.8-.6.6-1.1 1-1.8 1.3-.7.3-1.6.5-2.8.5-1.3.07-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-2.1-.26-2.8-.55-.7-.3-1.2-.7-1.8-1.3-.6-.6-1-1.1-1.3-1.8-.3-.7-.5-1.6-.5-2.8C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.26-2.1.55-2.8.3-.7.7-1.2 1.3-1.8.6-.6 1.1-1 1.8-1.3.7-.3 1.6-.5 2.8-.55C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.5 0-4.75.07-.98.04-1.5.2-1.86.34-.47.18-.8.4-1.15.75-.35.35-.57.68-.75 1.15-.14.36-.3.88-.34 1.86C3.08 8.5 3.08 8.85 3.08 12s0 3.5.07 4.75c.04.98.2 1.5.34 1.86.18.47.4.8.75 1.15.35.35.68.57 1.15.75.36.14.88.3 1.86.34 1.25.06 1.6.07 4.75.07s3.5 0 4.75-.07c.98-.04 1.5-.2 1.86-.34.47-.18.8-.4 1.15-.75.35-.35.57-.68.75-1.15.14-.36.3-.88.34-1.86.06-1.25.07-1.6.07-4.75s0-3.5-.07-4.75c-.04-.98-.2-1.5-.34-1.86a2.9 2.9 0 0 0-.75-1.15 2.9 2.9 0 0 0-1.15-.75c-.36-.14-.88-.3-1.86-.34C15.5 4 15.15 4 12 4zm0 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 1.8a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4zm5.7-1.99a1.05 1.05 0 1 1-2.1 0 1.05 1.05 0 0 1 2.1 0z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://facebook.com" aria-label="Savoria on Facebook" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.7h2.6l.4-3h-3v-1.9c0-.87.24-1.46 1.5-1.46h1.6V4.2c-.28-.04-1.23-.12-2.34-.12-2.32 0-3.9 1.42-3.9 4.02v2.2H7.7v3h2.7V21h3.1z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://twitter.com" aria-label="Savoria on Twitter/X" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M18.9 3H21.7L15.5 10.1 22.8 21H17.1L12.6 14.6 7.5 21H4.7L11.3 13.4 4.3 3H10.2L14.2 8.9 18.9 3zM17.9 19.3H19.5L9.3 4.6H7.6L17.9 19.3z"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer__bottom">
+      <p>© <span id="currentYear"></span> Savoria. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
